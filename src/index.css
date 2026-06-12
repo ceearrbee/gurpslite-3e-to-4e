@@ -1,0 +1,430 @@
+:root {
+  --bg-color: #f9fafb;
+  --bg-color-secondary: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --error-color: #dc2626;
+  --success-color: #16a34a;
+  --border-color: #e5e7eb;
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.glass-panel {
+  background: var(--bg-color-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.file-drop-zone {
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  background: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-drop-zone:hover {
+  background: #e5e7eb;
+}
+
+.file-drop-zone.success {
+  border-color: var(--success-color);
+  background: #f0fdf4;
+  border-style: solid;
+}
+
+.file-icon {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn:disabled {
+  background: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* 3E Layout Formatting */
+.layout-3e {
+  font-family: 'Times New Roman', Times, serif;
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.4;
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  column-count: 2;
+  column-gap: 2rem;
+  column-rule: 1px solid #ccc;
+  text-align: justify;
+}
+
+.layout-3e h1, .layout-3e h2, .layout-3e h3 {
+  font-family: Helvetica, Arial, sans-serif;
+  color: #000;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.layout-3e h1 {
+  font-size: 2rem;
+  text-align: center;
+  column-span: all;
+  border-bottom: 2px solid #000;
+}
+
+.layout-3e h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid #000;
+}
+
+.layout-3e h3 {
+  font-size: 1rem;
+}
+
+.layout-3e p {
+  margin-bottom: 0.5rem;
+  text-indent: 1.5rem;
+}
+.layout-3e p:first-of-type {
+  text-indent: 0;
+}
+
+/* 4E Layout Formatting */
+.layout-4e {
+  font-family: Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.4;
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  column-count: 2;
+  column-gap: 2rem;
+}
+
+.layout-4e h1 {
+  font-size: 2rem;
+  color: #004b87;
+  border-bottom: 3px solid #004b87;
+  column-span: all;
+}
+
+.layout-4e h2 {
+  font-size: 1.4rem;
+  color: #004b87;
+  border-bottom: 2px solid #004b87;
+  column-span: all;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.layout-4e h3 {
+  font-size: 1rem;
+  color: #b22222;
+  border-bottom: 1px solid #ccc;
+  margin-top: 0.75rem;
+  break-after: avoid;
+}
+
+.layout-4e p {
+  margin-bottom: 0.5rem;
+}
+
+/* Spell/trait stat lines like "**Duration:** 1 minute." */
+.layout-4e strong {
+  color: #004b87;
+}
+
+/* Keep an entry's header with its first lines of body where possible. */
+.layout-4e h3 + p {
+  break-before: avoid;
+}
+
+/* Don't split a paragraph/heading across the two columns mid-block. */
+.layout-4e p,
+.layout-4e h3,
+.layout-4e blockquote,
+.layout-4e ul,
+.layout-4e li,
+.doc-entry {
+  break-inside: avoid;
+}
+
+/* Each 4e entry is a clickable block that jumps to its Audit entry. */
+.doc-entry {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  margin: 0 -0.4rem;
+  transition: background-color 0.12s ease;
+}
+
+.doc-entry:hover {
+  background: #eff6ff;
+}
+
+.doc-entry:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+
+/* Brief flash on the Audit entry a 4e block links to. */
+.audit-highlight {
+  animation: audit-flash 1.6s ease;
+}
+
+@keyframes audit-flash {
+  0% {
+    box-shadow: 0 0 0 3px var(--accent-color);
+    background: #eff6ff;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    background: transparent;
+  }
+}
+
+/* 4e document with a sticky side index of its subheadings. */
+.doc-with-index {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.doc-index {
+  position: sticky;
+  top: 1rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem;
+  background: #f9fafb;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  /* Explicit font: system-ui subsets badly in the print/PDF path, dropping
+     'l'/'→' glyphs ("Absoute Direction"). Helvetica renders them reliably. */
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.section-summary {
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.doc-index a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.1rem 0;
+  line-height: 1.3;
+}
+
+.doc-index a:hover {
+  color: var(--accent-color);
+}
+
+.doc-index-l2 {
+  font-weight: 700;
+  color: #004b87 !important;
+  margin-top: 0.4rem;
+}
+
+.doc-index-l3 {
+  padding-left: 0.75rem !important;
+}
+
+/* Offset anchor jumps so the heading isn't hidden under the page top. */
+.layout-4e h2[id],
+.layout-4e h3[id] {
+  scroll-margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .doc-with-index {
+    grid-template-columns: 1fr;
+  }
+  .doc-index {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout-3e, .layout-4e {
+    column-count: 1;
+  }
+}
+
+/* Per-entry 3-pane side-by-side layout: 3e source | audit | 4e reconstruction */
+.entry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--border-color);
+}
+
+.entry-pane {
+  background: #fff;
+  padding: 0.75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pane-label {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* Inside a pane the 3e/4e blocks are small cards, not full-page columns. */
+.entry-pane .layout-3e,
+.entry-pane .layout-4e {
+  column-count: 1;
+  padding: 0;
+  border: none;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .entry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print / Save-as-PDF: emit only the 4e document, single-column and chrome-free.
+   The on-screen two-column book layout + sticky side index stay outside this
+   block so they're unaffected. */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  /* Drop app chrome that has no place in the printed document. */
+  header,
+  .no-print,
+  .results-toolbar,
+  .doc-index {
+    display: none !important;
+  }
+
+  /* Flatten container/panel framing so the document fills the page. */
+  .container,
+  .glass-panel {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  /* Side index is hidden; let the document span the full width. */
+  .doc-with-index {
+    display: block;
+  }
+
+  /* Single-column body avoids the awkward two-column page breaks and bloat. */
+  .layout-4e {
+    column-count: 1 !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  /* De-chrome each section's header but keep it as a printed title. */
+  details > summary {
+    background: none !important;
+    border: none !important;
+    padding: 0.25rem 0 !important;
+    list-style: none;
+  }
+
+  details {
+    margin-bottom: 1rem !important;
+  }
+
+  /* Clickable blocks are static in print. */
+  .doc-entry {
+    cursor: default;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .doc-entry:hover {
+    background: none !important;
+  }
+}

@@ -1,0 +1,39 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Scratch / one-off debugging & extraction scripts at the repo root (not part of
+# the app). Anchored with a leading slash so they never match real source files
+# like src/lib/engine/extractText.ts or src/test/extractPdf.ts.
+/debug_*.ts
+/fix_*.ts
+/extract*.ts
+/extract*.js
+/extract*.cjs
+/extract*.py
+/add_wwii_ui.ts
+
+# Editor lock/backup files
+.#*
+*~
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
