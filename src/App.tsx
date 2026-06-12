@@ -334,6 +334,8 @@ function DocumentView({
                   key={i}
                   id={docId(i)}
                   className="doc-entry"
+                  // Not a <button>: the entry body is block-level markdown
+                  // (headings, paragraphs), which a button can't contain.
                   role="button"
                   tabIndex={0}
                   title="Show how this was converted (Audit)"

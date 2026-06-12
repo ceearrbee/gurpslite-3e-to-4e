@@ -14,7 +14,7 @@ import { parseEquipment } from '../engine/equipment';
 import { buildBaseline, inBaseline } from '../engine/baseline';
 import { assembleDocument } from '../engine/document';
 
-const isDisadvantage = (e: SourceEntry) => /^-/.test(e.rawCost ?? '');
+const isDisadvantage = (e: SourceEntry) => (e.rawCost ?? '').startsWith('-');
 
 export function buildExpansion(
   moduleName: string,

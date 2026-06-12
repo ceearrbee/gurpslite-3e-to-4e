@@ -1,6 +1,10 @@
 
-/** A pdfjs text item: only the fields we use. */
-export type PdfTextItem = { str?: string; transform?: number[] };
+/**
+ * A pdfjs text item: only the fields we use. Marked-content items carry just
+ * `type` and no text; the optional fields let both kinds flow through, and
+ * `pageItemsToText` skips anything without `str`/`transform`.
+ */
+export type PdfTextItem = { str?: string; transform?: number[]; type?: string };
 
 /**
  * Assemble one page's text items into a string, inserting a line break when the
